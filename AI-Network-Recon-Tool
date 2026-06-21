@@ -1,0 +1,10 @@
+@echo off
+REM Simple installer for required Python packages
+python -m pip install --upgrade pip
+python -m pip install python-nmap anthropic
+
+IF %ERRORLEVEL% NEQ 0 (
+	echo Failed to install one or more packages.
+	exit /b %ERRORLEVEL%
+)
+echo Packages installed successfully.
